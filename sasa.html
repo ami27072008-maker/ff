@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>Металл әшекей бұйымының эскизі</title>
+
+<style>ыы
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    margin:0;
+    padding:20px;
+}
+
+h1{
+    text-align:center;
+}
+
+.container{
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    gap:40px;
+    margin-top:30px;
+}
+
+canvas{
+    background:white;
+    border:2px solid #444;
+    width:350px;
+    height:350px;
+}
+
+.photo-box img{
+    width:350px;
+    height:auto;
+    max-width:100%;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(0,0,0,0.2);
+}
+
+.description{
+    width:70%;
+    margin:30px auto;
+    background:white;
+    padding:15px;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Металл әшекей бұйымының композициялық эскизі</h1>
+
+<div class="container">
+
+    <div class="photo-box">
+        <h3>Дайын бұйым үлгісі</h3>
+        <img src="https://avatars.mds.yandex.net/i?id=e2cddd0ee34559a47ce859ba7640c1203b0c8e92-16418177-images-thumbs&n=13" alt=width="400" height="400">
+    </div>
+
+</div>
+
+<div class="description">
+    <h2>Композициялық идея</h2>
+    <p>
+        Бұйым ұлттық ою-өрнекке негізделген.
+        Орталық шеңбер – өмір циклін білдіреді.
+        Материал: күміс металл.
+    </p>
+</div>
+
+<script>
+const canvas=document.getElementById("sketchCanvas");
+const ctx=canvas.getContext("2d");
+
+// Контур
+ctx.beginPath();
+ctx.moveTo(120,120);
+ctx.quadraticCurveTo(200,80,280,120);
+ctx.quadraticCurveTo(260,260,200,320);
+ctx.quadraticCurveTo(140,260,120,120);
+ctx.strokeStyle="#555";
+ctx.lineWidth=3;
+ctx.stroke();
+
+// Тас
+ctx.beginPath();
+ctx.arc(200,200,35,0,Math.PI*2);
+ctx.strokeStyle="#888";
+ctx.lineWidth=2;
+ctx.stroke();
+
+// Металл эффект
+let g=ctx.createLinearGradient(120,80,280,320);
+g.addColorStop(0,"#fff");
+g.addColorStop(0.5,"#c0c0c0");
+g.addColorStop(1,"#777");
+
+ctx.fillStyle=g;
+ctx.fill();
+</script>
+
+</body>
+</html>
